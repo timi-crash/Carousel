@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+            .so img {
+                width: 200px;
+                height: 300px;
+                
+            }
+           
+    </style>
+</head>
+<body>
+    <div class="so">
+        <img id="carousel" src="photo_2025-08-18_13-57-11.jpg" alt="">
+        <br>
+        <button onclick="prevImage()">Previous</button>
+        <button onclick="nextImage()">Next</button>
+    </div>
+
+</body>
+</html>
+<script>
+    
+    const imageArray = [
+        'photo_2025-08-18_13-57-11.jpg',
+        'photo_2025-08-18_13-57-23.jpg',
+        'photo_2025-08-18_13-57-26.jpg',
+        
+    ];
+    let currentIndex = 0;
+
+    const carouselImg = document.getElementById('carousel');
+
+    function showImage(index) {
+        carouselImg.src = imageArray[index];
+    }
+
+    function nextImage() {
+        currentIndex = (currentIndex + 1) % imageArray.length;
+        showImage(currentIndex);
+    }
+
+    function prevImage() {
+        currentIndex = (currentIndex - 1 + imageArray.length) % imageArray.length;
+        showImage(currentIndex);
+    }
+</script>
